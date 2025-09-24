@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Preview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    a {
+      display: block;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: white;
+      background-color: #28a745;
+      padding: 8px 12px;
+      border-radius: 5px;
+      width: fit-content;
+    }
+    video {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clickable links for each video -->
+  <a href="#" onclick="playVideo('video1.mp4'); return false;">Video 1</a>
+  <a href="#" onclick="playVideo('video2.mp4'); return false;">Video 2</a>
+  <a href="#" onclick="playVideo('video3.mp4'); return false;">Video 3</a>
+
+  <!-- Video preview player -->
+  <video id="preview" controls></video>
+
+  <script>
+    function playVideo(src) {
+      const player = document.getElementById('preview');
+      player.src = src;
+      player.style.display = 'block'; // show the video if hidden
+      player.play();
+    }
+  </script>
+
+</body>
+</html>
